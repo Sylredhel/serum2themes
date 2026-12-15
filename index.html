@@ -6,30 +6,43 @@
   <title>Serum 2 Themes — Sylredhel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body data-realm="forest">
-  <!-- Dynamic Full-Page Atmospheric Realm Backdrop -->
+<body data-bg="forest">
+  <!-- Full-Viewport Photographic Realm Backdrops -->
   <div class="realm-backdrop" aria-hidden="true">
-    <div class="realm-layer layer-forest"></div>
-    <div class="realm-layer layer-deepsea"></div>
-    <div class="realm-layer layer-space"></div>
+    <div class="bg-layer" data-bg-layer="forest"        style="background-image: url('assets/bg/forest.jpg')"></div>
+    <div class="bg-layer" data-bg-layer="deepsea"       style="background-image: url('assets/bg/deepsea.jpg')"></div>
+    <div class="bg-layer" data-bg-layer="space-ic434"   style="background-image: url('assets/bg/space-ic434.jpg')"></div>
+    <div class="bg-layer" data-bg-layer="space-ngc6543" style="background-image: url('assets/bg/space-ngc6543.jpg')"></div>
+    <div class="bg-layer" data-bg-layer="space-m45"     style="background-image: url('assets/bg/space-m45.jpg')"></div>
+    <div class="bg-layer" data-bg-layer="space-bright"  style="background-image: url('assets/bg/space-bright.jpg')"></div>
+    <div class="bg-vignette"></div>
   </div>
 
-  <!-- Minimal Floating 3-Tab Switcher (숲 / 심해 / 우주) -->
+  <!-- Icon-Only Floating Realm Switcher (Leaf / Jellyfish / Galaxy) -->
   <header class="realm-bar">
     <nav class="realm-tabs" id="realmTabs" role="tablist" aria-label="Theme realms">
-      <button type="button" class="realm-tab active" role="tab" aria-selected="true" data-realm="forest">숲</button>
-      <button type="button" class="realm-tab" role="tab" aria-selected="false" data-realm="deepsea">심해</button>
-      <button type="button" class="realm-tab" role="tab" aria-selected="false" data-realm="space">우주</button>
+      <button type="button" class="realm-orb active" role="tab" aria-selected="true"
+              data-realm="forest" aria-label="Forest — Ash Walnut" title="Ash Walnut">
+        <img src="assets/icons/realm-forest.jpg" alt="" draggable="false" />
+      </button>
+      <button type="button" class="realm-orb" role="tab" aria-selected="false"
+              data-realm="deepsea" aria-label="Deep Sea — Deep Sea Biolume" title="Deep Sea Biolume">
+        <img src="assets/icons/realm-deepsea.jpg" alt="" draggable="false" />
+      </button>
+      <button type="button" class="realm-orb" role="tab" aria-selected="false"
+              data-realm="space" aria-label="Space — UNIVERSE Series" title="UNIVERSE">
+        <img src="assets/icons/realm-space.jpg" alt="" draggable="false" />
+      </button>
     </nav>
   </header>
 
-  <!-- Main Minimal Showcase Stage -->
+  <!-- Centered Single-Viewport Gallery Stage -->
   <main class="stage" id="stage"></main>
 
-  <!-- Minimal Fullscreen Lightbox -->
+  <!-- Fullscreen Lightbox -->
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Fullscreen preview">
     <div class="lightbox-backdrop" id="lbBackdrop"></div>
     <div class="lightbox-shell">
