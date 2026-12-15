@@ -1,0 +1,610 @@
+:root {
+  --text: #f0f3f7;
+  --text-muted: rgba(240, 243, 247, 0.56);
+  --border: rgba(255, 255, 255, 0.10);
+  --border-hi: rgba(255, 255, 255, 0.22);
+  --font-display: 'Space Grotesk', 'Noto Sans KR', system-ui, sans-serif;
+  --font-kr: 'Noto Sans KR', system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #060709;
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-kr);
+  background: #060709;
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== REALM ATMOSPHERIC BACKDROPS ==================== */
+.realm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #060709;
+}
+
+.realm-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+
+/* 숲 — Smoky Walnut & Nocturnal Forest Mist */
+.layer-forest {
+  background:
+    radial-gradient(ellipse 75% 65% at 18% 14%, rgba(56, 86, 68, 0.34), transparent 68%),
+    radial-gradient(ellipse 68% 60% at 84% 78%, rgba(92, 66, 48, 0.28), transparent 68%),
+    radial-gradient(ellipse 55% 45% at 50% 45%, rgba(90, 214, 186, 0.06), transparent 72%),
+    linear-gradient(180deg, #0b0e0c 0%, #0e0d0c 55%, #090a09 100%);
+}
+
+/* 심해 — Midnight Pelagic Abyss & Bioluminescent Drift */
+.layer-deepsea {
+  background:
+    radial-gradient(ellipse 72% 62% at 50% 8%, rgba(28, 98, 124, 0.34), transparent 68%),
+    radial-gradient(ellipse 64% 58% at 16% 72%, rgba(22, 130, 142, 0.22), transparent 70%),
+    radial-gradient(ellipse 58% 55% at 86% 60%, rgba(16, 56, 98, 0.28), transparent 70%),
+    linear-gradient(180deg, #040b16 0%, #030710 60%, #02050b 100%);
+}
+
+/* 우주 — Deep Obsidian Multi-Nebula Cosmos + Subtle Starfield */
+.layer-space {
+  background:
+    radial-gradient(1px 1px at 14% 22%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 28% 68%, rgba(220, 234, 255, 0.35), transparent),
+    radial-gradient(1.2px 1.2px at 44% 16%, rgba(255, 244, 224, 0.40), transparent),
+    radial-gradient(1px 1px at 67% 34%, rgba(200, 240, 255, 0.38), transparent),
+    radial-gradient(1.2px 1.2px at 81% 19%, rgba(255, 255, 255, 0.42), transparent),
+    radial-gradient(1px 1px at 91% 62%, rgba(228, 224, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 56% 84%, rgba(255, 232, 220, 0.32), transparent),
+    radial-gradient(ellipse 68% 58% at 16% 18%, rgba(132, 34, 52, 0.24), transparent 68%),
+    radial-gradient(ellipse 62% 55% at 84% 34%, rgba(26, 114, 122, 0.22), transparent 68%),
+    radial-gradient(ellipse 70% 60% at 48% 82%, rgba(68, 66, 168, 0.26), transparent 70%),
+    linear-gradient(180deg, #07060d 0%, #05050a 55%, #040408 100%);
+}
+
+body[data-realm="forest"]  .layer-forest  { opacity: 1; }
+body[data-realm="deepsea"] .layer-deepsea { opacity: 1; }
+body[data-realm="space"]   .layer-space   { opacity: 1; }
+
+/* ==================== FLOATING 3-TAB BAR ==================== */
+.realm-bar {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.realm-tabs {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(10, 12, 16, 0.68);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+.realm-tab {
+  min-width: 78px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-kr);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.realm-tab:hover {
+  color: var(--text);
+}
+
+.realm-tab.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* ==================== MAIN STAGE ==================== */
+.stage {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 104px 28px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 88px;
+}
+
+.theme-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: fadeSlide 0.35s ease both;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Subtle per-theme atmospheric halo behind card */
+.theme-block::before {
+  content: '';
+  position: absolute;
+  inset: -42px -56px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 68% 58% at 50% 48%, var(--t-halo), transparent 72%);
+  opacity: 0.78;
+}
+
+/* ==================== THEME TOP BAR (NAME + 2 COMPACT KNOBS + DOWNLOAD) ==================== */
+.theme-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 4px;
+}
+
+.theme-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.theme-tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Compact 2-Knob Hardware Tray */
+.knob-tray {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(8, 10, 14, 0.62);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.knob-tray.tray-ash {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(0, 0, 0, 0.04) 1px,
+      transparent 2px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, #c3c7cc 0%, #aeb3b9 100%);
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 22px rgba(0, 0, 0, 0.4);
+}
+
+.knob-dial {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  border-radius: 50%;
+  transition: transform 0.14s ease;
+}
+
+.knob-dial:hover {
+  transform: scale(1.04);
+}
+
+.knob-dial.dragging {
+  transform: scale(1.06);
+}
+
+.knob-socket {
+  position: absolute;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #181b20, #060709 74%);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+
+.knob-tray.tray-ash .knob-socket {
+  width: 34px;
+  height: 34px;
+  background: radial-gradient(circle at 50% 50%, #090a0b 64%, #2c2f34 100%);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.45),
+    0 0 0 1.5px rgba(18, 20, 22, 0.55),
+    0 0 0 2.5px rgba(248, 250, 252, 0.55);
+}
+
+.knob-svg {
+  position: absolute;
+  inset: 0;
+  width: 60px;
+  height: 60px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.knob-blip {
+  filter: drop-shadow(0 0 3px var(--t-arc));
+}
+
+.knob-sprite {
+  position: relative;
+  z-index: 2;
+  width: 54px;
+  height: 54px;
+  background-repeat: no-repeat;
+  background-size: 54px 6534px; /* 54 * 121 = exact integer frame stepping */
+  background-position: 0px 0px;
+  pointer-events: none;
+  will-change: background-position;
+}
+
+/* Minimal Download Button */
+.dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text);
+  text-decoration: none;
+  backdrop-filter: blur(12px);
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.dl-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dl-btn:hover {
+  background: color-mix(in srgb, var(--t-accent) 22%, rgba(255, 255, 255, 0.08));
+  border-color: var(--t-accent);
+  transform: translateY(-1px);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--t-accent) 30%, transparent);
+}
+
+/* ==================== INTERACTIVE SERUM 2 PREVIEW ==================== */
+.synth-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2232 / 1386;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #050608;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  user-select: none;
+  outline: none;
+}
+
+.synth-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.synth-slide.active {
+  opacity: 1;
+}
+
+/* Pixel-Exact Serum 2 Header Tab Hotspots (OSC / MIX / FX / MATRIX / GLOBAL) */
+.serum-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.serum-tab-hotspot {
+  position: absolute;
+  top: 0.14%;
+  height: 8.66%;
+  pointer-events: auto;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 0;
+  outline: none;
+  transition: background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.serum-tab-hotspot::after {
+  content: '';
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--t-accent);
+  opacity: 0;
+  transform: scaleX(0.35);
+  transition: opacity 0.15s ease, transform 0.18s ease;
+}
+
+.serum-tab-hotspot:hover {
+  background: color-mix(in srgb, var(--t-accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--t-accent) 44%, transparent);
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--t-accent) 22%, transparent);
+}
+
+.serum-tab-hotspot:hover::after {
+  opacity: 0.95;
+  transform: scaleX(1);
+}
+
+.serum-tab-hotspot:active {
+  background: color-mix(in srgb, var(--t-accent) 26%, transparent);
+}
+
+/* Subtle Hover Chevrons & Zoom Button */
+.nav-chevron {
+  position: absolute;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 36px;
+  height: 52px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(8, 10, 14, 0.58);
+  backdrop-filter: blur(8px);
+  color: var(--text);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.18s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.nav-chevron.prev { left: 12px; }
+.nav-chevron.next { right: 12px; }
+
+.synth-frame:hover .nav-chevron,
+.lb-viewport-wrap:hover .nav-chevron,
+.nav-chevron:focus-visible {
+  opacity: 1;
+}
+
+.nav-chevron:hover {
+  background: rgba(12, 16, 22, 0.88);
+  border-color: var(--t-accent);
+}
+
+.zoom-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 6;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(8, 10, 14, 0.62);
+  backdrop-filter: blur(8px);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.18s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.zoom-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.synth-frame:hover .zoom-btn,
+.zoom-btn:focus-visible {
+  opacity: 1;
+}
+
+.zoom-btn:hover {
+  background: rgba(12, 16, 22, 0.92);
+  border-color: var(--t-accent);
+}
+
+/* Ultra-Minimal 5-Segment Indicator Hairlines */
+.tab-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.tab-dot {
+  width: 28px;
+  height: 3px;
+  border-radius: 99px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tab-dot:hover {
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.tab-dot.active {
+  width: 44px;
+  background: var(--t-accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--t-accent) 60%, transparent);
+}
+
+/* ==================== FULLSCREEN LIGHTBOX ==================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 5, 8, 0.92);
+  backdrop-filter: blur(16px);
+}
+
+.lightbox-shell {
+  position: relative;
+  z-index: 2;
+  width: min(94vw, 1480px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lb-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.lb-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.lb-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.lb-viewport-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lb-viewport {
+  position: relative;
+  width: 100%;
+  max-height: 82vh;
+  aspect-ratio: 2232 / 1386;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85);
+}
+
+.lb-viewport img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 720px) {
+  .stage {
+    padding: 88px 14px 64px;
+    gap: 56px;
+  }
+  .theme-bar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .realm-tab {
+    min-width: 66px;
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+}

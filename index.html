@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serum 2 Themes — Sylredhel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-realm="forest">
+  <!-- Dynamic Full-Page Atmospheric Realm Backdrop -->
+  <div class="realm-backdrop" aria-hidden="true">
+    <div class="realm-layer layer-forest"></div>
+    <div class="realm-layer layer-deepsea"></div>
+    <div class="realm-layer layer-space"></div>
+  </div>
+
+  <!-- Minimal Floating 3-Tab Switcher (숲 / 심해 / 우주) -->
+  <header class="realm-bar">
+    <nav class="realm-tabs" id="realmTabs" role="tablist" aria-label="Theme realms">
+      <button type="button" class="realm-tab active" role="tab" aria-selected="true" data-realm="forest">숲</button>
+      <button type="button" class="realm-tab" role="tab" aria-selected="false" data-realm="deepsea">심해</button>
+      <button type="button" class="realm-tab" role="tab" aria-selected="false" data-realm="space">우주</button>
+    </nav>
+  </header>
+
+  <!-- Main Minimal Showcase Stage -->
+  <main class="stage" id="stage"></main>
+
+  <!-- Minimal Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Fullscreen preview">
+    <div class="lightbox-backdrop" id="lbBackdrop"></div>
+    <div class="lightbox-shell">
+      <div class="lightbox-top">
+        <span class="lb-title" id="lbTitle"></span>
+        <button type="button" class="lb-close" id="lbClose" aria-label="Close">✕</button>
+      </div>
+      <div class="lb-viewport-wrap">
+        <div class="lb-viewport">
+          <img id="lbImage" src="" alt="" draggable="false" />
+          <div class="serum-hotspots" id="lbHotspots"></div>
+        </div>
+        <button type="button" class="nav-chevron prev" id="lbPrev" aria-label="Previous">‹</button>
+        <button type="button" class="nav-chevron next" id="lbNext" aria-label="Next">›</button>
+      </div>
+      <div class="tab-dots" id="lbDots"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
